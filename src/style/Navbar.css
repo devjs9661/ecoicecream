@@ -1,0 +1,123 @@
+/* Basic styles */
+.navbar {
+  background-color: #333;
+  color: white;
+  padding: 0.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto; /* center the navbar content */
+  gap: 1rem;
+}
+
+.navbar-logo {
+  margin-right: auto; /* push the rest of the nav to the right */
+}
+  .navbar-logo {
+    font-size: 1.5rem;
+    color: white;
+    text-decoration: none;
+  }
+  .navbar-menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 0.25rem 1rem;
+    justify-content: flex-end; /* align menu items to the right */
+    align-items: center;
+  }
+  .navbar-item {
+    position: relative;
+  }
+  .navbar-links {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    display: block;
+    border-radius: 6px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .navbar-links:hover {
+    background-color: rgba(255,255,255,0.06);
+  }
+  .navbar-submenu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #444;
+    list-style: none;
+    padding: 0.25rem 0;
+    margin: 0;
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+  .navbar-submenu.open {
+    display: block;
+  }
+  .navbar-submenu-item {
+    padding: 0.25rem 0.75rem;
+  }
+  .navbar-submenu-item:hover {
+    background-color: rgba(255,255,255,0.04);
+  }
+  .submenu li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+  }
+  .navbar-submenu-links {
+    color: white;
+    text-decoration: none;
+  }
+  .navbar-mobile-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+  }
+  .submitbtn {
+    border: none;
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #7439db;
+    min-width: 88px;
+    font-weight: 600;
+    transition: transform 120ms ease;
+  }
+  .submitbtn:hover { transform: translateY(-1px); }
+
+  @media (max-width: 768px) {
+    .navbar-mobile-icon { display: block; }
+
+    .navbar-menu {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: #333;
+      padding: 0.5rem 0;
+      gap: 0.25rem;
+    }
+    .navbar-menu.active { display: flex; }
+
+    .navbar-item { text-align: left; padding: 0 1rem; }
+    .navbar-submenu { position: relative; left: 0; box-shadow: none; background: transparent; }
+
+    .submitbtn { align-self: center; width: auto; margin: 0.25rem 1rem; }
+  }
